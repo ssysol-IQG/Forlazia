@@ -11,3 +11,9 @@ Primary sections:
 - World Journal
 
 Board-game details link to ironquillgamesco.com rather than being duplicated here.
+
+## Release checks
+
+Run `python3 tools/check_site.py` with Node installed before opening a PR.
+Keep the explicit public file list in `.assetsignore` up to date.
+See [the release workflow](AGENTS.md) for previews, production and rollback.
