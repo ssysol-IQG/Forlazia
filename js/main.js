@@ -95,8 +95,7 @@ document.addEventListener('click', async (event) => {
 });
 
 // Keep the section links visible without JavaScript and on wider screens.
-const contents = document.querySelector('.lore-contents');
-if (contents) {
+document.querySelectorAll('.lore-contents, .lore-names').forEach((contents) => {
     const compact = window.matchMedia('(max-width: 980px)');
     const label = contents.querySelector('.eyebrow');
     const list = contents.querySelector('ul');
@@ -136,26 +135,26 @@ if (contents) {
     });
     compact.addEventListener('change', syncContents);
     syncContents();
+});
 
-    // Font metrics can change the height of sections above a shared link.
-    const initialSection = document.getElementById(location.hash.slice(1));
-    if (initialSection?.matches('.lore-page > section')) {
-        const initialScroll = new AbortController();
-        document.documentElement.style.scrollBehavior = 'auto';
-        const cancel = () => {
-            initialScroll.abort();
-            document.documentElement.style.removeProperty('scroll-behavior');
-        };
-        for (const type of ['keydown', 'pointerdown', 'wheel', 'touchstart']) {
-            window.addEventListener(type, cancel, { passive: true, signal: initialScroll.signal });
-        }
-        window.addEventListener('load', async () => {
-            await document.fonts.ready;
-            await new Promise(requestAnimationFrame);
-            if (!initialScroll.signal.aborted && initialSection.matches(':target')) {
-                initialSection.scrollIntoView({ behavior: 'instant' });
-            }
-            cancel();
-        }, { once: true });
+// Font metrics can change the height of sections above a shared link.
+const initialTarget = location.hash && document.getElementById(location.hash.slice(1));
+if (initialTarget && initialTarget.matches('.lore-page > section, .lore-entry')) {
+    const initialScroll = new AbortController();
+    document.documentElement.style.scrollBehavior = 'auto';
+    const cancel = () => {
+        initialScroll.abort();
+        document.documentElement.style.removeProperty('scroll-behavior');
+    };
+    for (const type of ['keydown', 'pointerdown', 'wheel', 'touchstart']) {
+        window.addEventListener(type, cancel, { passive: true, signal: initialScroll.signal });
     }
+    window.addEventListener('load', async () => {
+        await document.fonts.ready;
+        await new Promise(requestAnimationFrame);
+        if (!initialScroll.signal.aborted && initialTarget.matches(':target')) {
+            initialTarget.scrollIntoView({ behavior: 'instant' });
+        }
+        cancel();
+    }, { once: true });
 }
