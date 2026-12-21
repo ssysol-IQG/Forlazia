@@ -822,3 +822,21 @@ body[data-page="home"] .newsletter-band::before {
   .lore-page > section[tabindex] { padding-top:2.75rem; }
 }
 .lore-contents ul[hidden] { display:none; }
+
+/* Inline references within the lore text. */
+.lore-link {
+  color:#edcb89;
+  text-decoration:underline;
+  text-decoration-color:rgba(237,203,137,.65);
+  text-decoration-thickness:1px;
+  text-underline-offset:.18em;
+}
+.lore-link:hover, .lore-link:focus-visible {
+  color:var(--color-bone);
+  text-decoration-color:currentColor;
+  text-decoration-thickness:2px;
+}
+.lore-link:focus-visible {
+  outline:2px solid #edcb89;
+  outline-offset:3px;
+}
