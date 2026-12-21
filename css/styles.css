@@ -574,7 +574,63 @@ input:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 2p
   .hero-forlazia-logo { width:min(340px, 92%); }
 }
 
-.related-lore { padding-block: 2.5rem; }
+/* Curated reading at the end of each lore page. */
+.related-lore {
+  padding-block:clamp(2.5rem, 5vw, 4rem);
+  background:#131315;
+  border-top:1px solid var(--border);
+}
+.related-lore h2 {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(.6rem, 2vw, 1.5rem);
+  margin-bottom:clamp(1.35rem, 3vw, 2rem);
+  text-align:center;
+  font-size:clamp(1.5rem, 3vw, 2.25rem);
+  text-wrap:balance;
+}
+.related-lore h2::before, .related-lore h2::after {
+  content:"";
+  width:clamp(1.5rem, 7vw, 5rem);
+  height:1px;
+  background:linear-gradient(to right, transparent, #d6ad70);
+}
+.related-lore h2::after { transform:scaleX(-1); }
+.related-grid {
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:1rem;
+}
+.related-card {
+  display:flex;
+  flex-direction:column;
+  padding:clamp(1.25rem, 2vw, 1.75rem);
+  border:1px solid rgba(229,191,130,.25);
+  border-radius:var(--radius-md);
+  background:linear-gradient(145deg, #262528, #1b1a1d);
+  overflow-wrap:anywhere;
+}
+.related-card h3 { line-height:1.3; text-wrap:balance; }
+.related-card p { margin:.8rem 0 1.4rem; }
+.related-card > span {
+  display:flex;
+  justify-content:space-between;
+  gap:.5rem;
+  margin-top:auto;
+  font-size:.93rem;
+  font-weight:600;
+  color:#edcb89;
+}
+.related-card:hover, .related-card:focus-visible {
+  border-color:#e5bf82;
+  background:linear-gradient(145deg, #352925, #201b1c);
+}
+.related-card:focus-visible { outline:2px solid #edcb89; outline-offset:4px; }
+@media (max-width:840px) {
+  .related-grid { grid-template-columns:1fr; max-width:36rem; margin-inline:auto; }
+  .related-card p { margin:.55rem 0 1rem; }
+}
 
 /* Keep policy sections readable and linked headings clear of the header. */
 .legal-page .page-hero { padding-block:clamp(2rem, 5vw, 4rem); }
