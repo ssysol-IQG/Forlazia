@@ -2,6 +2,7 @@
 import json
 import re
 import subprocess
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -13,6 +14,10 @@ REDIRECTS = {"gameplay.html": "aether.html", "heroes.html": "peoples.html"}
 errors = []
 references = []
 ids = {}
+
+
+def canonical(name):
+    return BASE if name == "index.html" else BASE + Path(name).stem
 
 
 def local_path(url, source):
@@ -33,9 +38,16 @@ class Document(HTMLParser):
         self.canonical = []
         self.refresh = []
         self.headings = 0
+        self.meta = {}
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == "meta":
+            key = data.get("name") or data.get("property")
+            if key:
+                if key in self.meta:
+                    errors.append(f"{self.name}: duplicate {key}")
+                self.meta[key] = data.get("content", "")
         if tag == "h1":
             self.headings += 1
         if tag == "link" and data.get("rel") == "canonical":
@@ -90,6 +102,15 @@ required = {"index.html", "robots.txt", "sitemap.xml", ".well-known/security.txt
 for name in sorted(required - public):
     errors.append(f"Missing public file rule for {name}")
 
+routes = [line.split() for line in (ROOT / "_redirects").read_text().splitlines()
+          if line.strip() and not line.startswith("#")]
+for old, new in REDIRECTS.items():
+    for source in (old, Path(old).stem):
+        if ["/" + source, "/" + Path(new).stem, "301"] not in routes:
+            errors.append(f"Missing permanent redirect for {source}")
+
+titles = set()
+descriptions = set()
 pages = {p.name for p in ROOT.glob("*.html")}
 for name in sorted(pages):
     if name not in public:
@@ -103,15 +124,39 @@ for name in sorted(pages):
             html += (ROOT / f"partials/{part}.html").read_text()
     doc = Document(name)
     doc.feed(html)
-    if len(doc.canonical) != 1 or not doc.canonical[0].startswith(BASE) or (
-        local_path(doc.canonical[0], name) != REDIRECTS.get(name, name)
-    ):
-        errors.append(f"{name}: incorrect canonical destination")
+    expected = canonical(REDIRECTS.get(name, name))
+    if doc.canonical != [expected]:
+        errors.append(f"{name}: expected canonical {expected}")
     if name in REDIRECTS:
-        if doc.refresh != [REDIRECTS[name]]:
+        if doc.refresh != [urlsplit(expected).path]:
             errors.append(f"{name}: incorrect legacy redirect")
-    elif doc.headings != 1 or doc.refresh:
+        continue
+    if ["/" + name, urlsplit(expected).path, "301"] not in routes:
+        errors.append(f"{name}: missing permanent redirect from .html")
+    if doc.headings != 1 or doc.refresh:
         errors.append(f"{name}: expected one h1 and no redirect")
+
+    found = re.findall(r"<title>(.*?)</title>", html, re.S)
+    title = unescape(found[0]).strip() if len(found) == 1 else ""
+    description = doc.meta.get("description", "").strip()
+    if not title or not description or title in titles or description in descriptions:
+        errors.append(f"{name}: expected unique title and description")
+    titles.add(title)
+    descriptions.add(description)
+    image = doc.meta.get("og:image", "")
+    if not image.startswith(BASE + "assets/") or local_path(image, name) not in public:
+        errors.append(f"{name}: missing public share image")
+    for key, value in {"og:url": expected, "og:title": title, "og:description": description,
+                       "twitter:title": title, "twitter:description": description,
+                       "twitter:image": image, "twitter:card": "summary_large_image"}.items():
+        if doc.meta.get(key) != value:
+            errors.append(f"{name}: inconsistent {key}")
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    schema = json.loads(blocks[0]) if len(blocks) == 1 else {}
+    if any(schema.get(k) != v for k, v in {
+        "url": expected, "name": title, "description": description, "image": image
+    }.items()):
+        errors.append(f"{name}: inconsistent structured data")
 
 for css in ROOT.glob("css/*.css"):
     for url in re.findall(r"""url\(['"]?([^'")]+)""", css.read_text()):
@@ -121,14 +166,14 @@ for source, url in references:
     target = local_path(url, source)
     if target is None:
         continue
+    if urlsplit(url).path.endswith(".html") or target in REDIRECTS:
+        errors.append(f"{source}: use the final URL instead of {url}")
     fragment = urlsplit(url).fragment
     if target not in public or (fragment and fragment not in ids.get(target, set())):
         errors.append(f"{source}: broken link or unpublished asset {url}")
 
 urls = [n.text for n in ElementTree.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc")]
-if any(not url.startswith(BASE) for url in urls) or sorted(
-    local_path(url, "") for url in urls
-) != sorted(pages - REDIRECTS.keys()):
+if sorted(urls) != sorted(canonical(p) for p in pages - REDIRECTS.keys()):
     errors.append("Sitemap must list each primary page exactly once")
 if "Sitemap: " + BASE + "sitemap.xml" not in (ROOT / "robots.txt").read_text().splitlines():
     errors.append("Missing sitemap declaration in robots.txt")

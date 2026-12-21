@@ -1,0 +1,17 @@
+# Keep old bookmarks working without a browser-side refresh.
+/gameplay       /aether   301
+/gameplay.html  /aether   301
+/heroes         /peoples  301
+/heroes.html    /peoples  301
+
+# Consolidate previous sitemap and canonical URLs in a single hop.
+/index.html        /            301
+/world.html        /world       301
+/pantheon.html     /pantheon    301
+/aether.html       /aether      301
+/peoples.html      /peoples     301
+/paths.html        /paths       301
+/news.html         /news        301
+/contact.html      /contact     301
+/privacy.html      /privacy     301
+/terms.html        /terms       301
