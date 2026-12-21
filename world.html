@@ -57,6 +57,7 @@
         <li><a href="#before-the-veil">Before the Veil</a></li>
         <li><a href="#new-divine-order">The New Divine Order</a></li>
         <li><a href="#veilwake">The Veilwake</a></li>
+        <li><a href="#world-map">World Map</a></li>
         <li><a href="#lands-of-contrast">Lands of Contrast</a></li>
         <li><a href="#central-tension">The Central Tension</a></li>
       </ul>
@@ -76,6 +77,32 @@
   </section>
   <section class="section" id="veilwake" tabindex="-1">
     <div class="container centered reveal"><p class="eyebrow">The Present Age</p><h2>The Age of the Veilwake</h2><p class="lead">The Veil has not shattered, but it is no longer still. Across Forlazia, its influence grows more visible, more unpredictable, and more dangerous.</p></div><div class="container card-grid three-columns"><article class="feature-card reveal"><h3>Falling Shards</h3><p>Fragments of impossible substance appear in craters, ruins, and sacred places. Some carry memory. Some amplify magic. Some change those who touch them.</p></article><article class="feature-card reveal"><h3>Veil Fractures</h3><p>Subtle, gate-like openings form where reality thins. Through them come corruption, unnatural weather, strange creatures, and echoes of places that should not exist.</p></article><article class="feature-card reveal"><h3>Returning Names</h3><p>Forgotten gods, buried cults, and erased histories are being rediscovered. Every recovered name may restore something the world was meant to forget.</p></article></div>
+    <div class="container lore-return">
+      <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </section>
+  <section class="section" id="world-map" tabindex="-1">
+    <div class="container centered">
+      <h2>Explore the World of Forlazia</h2>
+      <a class="map-preview" href="/assets/forlazia-map.jpg">
+        <img src="/assets/forlazia-map-preview.jpg" width="1600" height="784" loading="lazy"
+             srcset="/assets/forlazia-map-small.jpg 800w, /assets/forlazia-map-preview.jpg 1600w"
+             sizes="(max-width:1212px) calc(100vw - 32px), 1180px"
+             alt="Map of Forlazia showing the North, Westlands, East and Austral, with Elythmar and Vraelor across the Inir Sea.">
+        <span>Explore Full Map <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+    <dialog class="map-viewer" aria-label="World map of Forlazia" aria-describedby="map-help">
+      <div class="map-controls">
+        <button type="button" data-action="out" aria-label="Zoom out">−</button>
+        <button type="button" data-action="in" aria-label="Zoom in">+</button>
+        <button type="button" data-action="fit">Fit map</button>
+        <button type="button" data-action="close" autofocus>Close</button>
+      </div>
+      <div class="map-stage"></div>
+      <p id="map-help">Pinch or use + and − to zoom. Drag or use arrow keys to pan. Esc closes the map.</p>
+      <p role="status"></p>
+    </dialog>
     <div class="container lore-return">
       <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
     </div>
@@ -114,4 +141,4 @@
       </div>
     </div>
   </nav>
-</main><div id="footer-placeholder"></div><script src="js/includes.js"></script><script src="js/main.js"></script></body></html>
+</main><div id="footer-placeholder"></div><script src="js/includes.js"></script><script src="js/main.js"></script><script src="js/world-map.js"></script></body></html>
