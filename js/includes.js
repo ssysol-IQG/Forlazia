@@ -19,6 +19,9 @@ async function loadIncludes() {
             requests.push(
                 fetchInclude('/partials/header').then((markup) => {
                     headerPlaceholder.innerHTML = markup;
+                    initializeNavigation();
+                    initializeCurrentPage();
+                    initializeHeaderScroll();
                 })
             );
         }
@@ -27,16 +30,12 @@ async function loadIncludes() {
             requests.push(
                 fetchInclude('/partials/footer').then((markup) => {
                     footerPlaceholder.innerHTML = markup;
+                    initializeCopyrightYear();
                 })
             );
         }
 
         await Promise.all(requests);
-
-        initializeNavigation();
-        initializeCurrentPage();
-        initializeHeaderScroll();
-        initializeCopyrightYear();
     } catch (error) {
         console.error('Iron Quill Games site include error:', error);
     }
@@ -74,11 +73,15 @@ function initializeNavigation() {
         }
     });
 
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 900) {
+    const closeIfOutside = (event) => {
+        if (navMenu.classList.contains('is-open') &&
+            !navMenu.contains(event.target) && !navToggle.contains(event.target)) {
             closeNavigation();
         }
-    });
+    };
+    document.addEventListener('click', closeIfOutside);
+    document.addEventListener('focusin', closeIfOutside);
+    window.matchMedia('(max-width: 980px)').addEventListener('change', closeNavigation);
 }
 
 function initializeCurrentPage() {
