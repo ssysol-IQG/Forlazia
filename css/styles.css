@@ -181,7 +181,7 @@ input:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 2p
 .content-panel { background: var(--color-panel-deep); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.4rem, 4vw, 2.4rem); }
 .form-grid { display:grid; gap: 1rem; }
 
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal-pending { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
 .forlazia-callout {
@@ -497,3 +497,5 @@ input:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 2p
   .header-forlazia-logo { width:104px !important; height:46px !important; }
   .hero-forlazia-logo { width:min(340px, 92%); }
 }
+
+.related-lore { padding-block: 2.5rem; }

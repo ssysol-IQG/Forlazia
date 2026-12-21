@@ -13,7 +13,10 @@ if ('IntersectionObserver' in window) {
             }
         });
     }, { threshold: 0.15 });
-    revealItems.forEach((item) => observer.observe(item));
+    revealItems.forEach((item) => {
+        item.classList.add("reveal-pending");
+        observer.observe(item);
+    });
 } else {
     revealItems.forEach((item) => item.classList.add('is-visible'));
 }

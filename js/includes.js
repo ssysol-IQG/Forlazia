@@ -17,7 +17,7 @@ async function loadIncludes() {
 
         if (headerPlaceholder) {
             requests.push(
-                fetchInclude('/partials/header.html').then((markup) => {
+                fetchInclude('/partials/header').then((markup) => {
                     headerPlaceholder.innerHTML = markup;
                 })
             );
@@ -25,7 +25,7 @@ async function loadIncludes() {
 
         if (footerPlaceholder) {
             requests.push(
-                fetchInclude('/partials/footer.html').then((markup) => {
+                fetchInclude('/partials/footer').then((markup) => {
                     footerPlaceholder.innerHTML = markup;
                 })
             );
