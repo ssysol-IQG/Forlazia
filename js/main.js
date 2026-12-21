@@ -136,4 +136,26 @@ if (contents) {
     });
     compact.addEventListener('change', syncContents);
     syncContents();
+
+    // Font metrics can change the height of sections above a shared link.
+    const initialSection = document.getElementById(location.hash.slice(1));
+    if (initialSection?.matches('.lore-page > section')) {
+        const initialScroll = new AbortController();
+        document.documentElement.style.scrollBehavior = 'auto';
+        const cancel = () => {
+            initialScroll.abort();
+            document.documentElement.style.removeProperty('scroll-behavior');
+        };
+        for (const type of ['keydown', 'pointerdown', 'wheel', 'touchstart']) {
+            window.addEventListener(type, cancel, { passive: true, signal: initialScroll.signal });
+        }
+        window.addEventListener('load', async () => {
+            await document.fonts.ready;
+            await new Promise(requestAnimationFrame);
+            if (!initialScroll.signal.aborted && initialSection.matches(':target')) {
+                initialSection.scrollIntoView({ behavior: 'instant' });
+            }
+            cancel();
+        }, { once: true });
+    }
 }

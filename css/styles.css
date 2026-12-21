@@ -603,7 +603,8 @@ input:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 2p
 }
 
 /* Reserve the shared header height while its markup loads. */
-body[data-page="home"] #header-placeholder { min-height:85px; }
+body[data-page="home"] #header-placeholder,
+#header-placeholder:has(+ .lore-page) { min-height:85px; }
 
 /* Forlazia homepage */
 .home-intro, .home-lore {
