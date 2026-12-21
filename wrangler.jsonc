@@ -1,0 +1,14 @@
+{
+  "account_id": "f88741b3b943a0b7832e200b2ea9e72d",
+  "name": "forlazia",
+  "compatibility_date": "2026-06-14",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "."
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
