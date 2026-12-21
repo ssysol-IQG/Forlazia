@@ -93,3 +93,68 @@ document.addEventListener('click', async (event) => {
         newsletterOpening = false;
     }
 });
+
+// Keep the section links visible without JavaScript and on wider screens.
+document.querySelectorAll('.lore-contents, .lore-names').forEach((contents) => {
+    const compact = window.matchMedia('(max-width: 980px)');
+    const label = contents.querySelector('.eyebrow');
+    const list = contents.querySelector('ul');
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = label.className;
+    toggle.textContent = label.textContent;
+    toggle.setAttribute('aria-controls', list.id);
+
+    function setExpanded(expanded) {
+        toggle.setAttribute('aria-expanded', String(expanded));
+        list.hidden = !expanded;
+    }
+
+    function syncContents() {
+        if (compact.matches) {
+            label.replaceWith(toggle);
+            setExpanded(list.contains(document.activeElement));
+        } else {
+            toggle.replaceWith(label);
+            setExpanded(true);
+        }
+    }
+
+    toggle.addEventListener('click', () => setExpanded(list.hidden));
+    contents.addEventListener('keydown', (event) => {
+        if (compact.matches && event.key === 'Escape' && !list.hidden) {
+            setExpanded(false);
+            toggle.focus();
+        }
+    });
+    list.addEventListener('click', (event) => {
+        if (compact.matches && event.target.closest('a') && !event.ctrlKey &&
+            !event.metaKey && !event.shiftKey && !event.altKey) {
+            setExpanded(false);
+        }
+    });
+    compact.addEventListener('change', syncContents);
+    syncContents();
+});
+
+// Font metrics can change the height of sections above a shared link.
+const initialTarget = location.hash && document.getElementById(location.hash.slice(1));
+if (initialTarget && initialTarget.matches('.lore-page > section, .lore-entry')) {
+    const initialScroll = new AbortController();
+    document.documentElement.style.scrollBehavior = 'auto';
+    const cancel = () => {
+        initialScroll.abort();
+        document.documentElement.style.removeProperty('scroll-behavior');
+    };
+    for (const type of ['keydown', 'pointerdown', 'wheel', 'touchstart']) {
+        window.addEventListener(type, cancel, { passive: true, signal: initialScroll.signal });
+    }
+    window.addEventListener('load', async () => {
+        await document.fonts.ready;
+        await new Promise(requestAnimationFrame);
+        if (!initialScroll.signal.aborted && initialTarget.matches(':target')) {
+            initialTarget.scrollIntoView({ behavior: 'instant' });
+        }
+        cancel();
+    }, { once: true });
+}
