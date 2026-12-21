@@ -688,7 +688,7 @@ body[data-page="home"] #header-placeholder,
 #header-placeholder:has(+ .lore-page) { min-height:85px; }
 
 /* Forlazia homepage */
-.home-intro, .home-lore {
+.home-intro, .home-map, .home-lore {
   --gold: #e5bf82;
   --rule: rgba(224, 183, 116, .28);
 }
@@ -708,19 +708,19 @@ body[data-page="home"] #header-placeholder,
   padding-block:clamp(3rem, 6vw, 6rem);
 }
 body[data-page="home"] .eyebrow { color:#e5bf82; }
-.home-copy .eyebrow, .home-lore .eyebrow {
+.home-copy .eyebrow, :is(.home-lore, .home-map) .eyebrow {
   display:flex;
   align-items:center;
   gap:1rem;
   margin-bottom:1.2rem;
 }
-.home-copy .eyebrow::before, .home-lore .eyebrow::before, .home-lore .eyebrow::after {
+.home-copy .eyebrow::before, :is(.home-lore, .home-map) .eyebrow::before, :is(.home-lore, .home-map) .eyebrow::after {
   content:"";
   width:3.5rem;
   height:1px;
   background:linear-gradient(to right, transparent, var(--gold));
 }
-.home-copy .eyebrow::before, .home-lore .eyebrow::after { transform:scaleX(-1); }
+.home-copy .eyebrow::before, :is(.home-lore, .home-map) .eyebrow::after { transform:scaleX(-1); }
 .home-copy h1 {
   font-size:clamp(2.5rem, 4.65vw, 4.15rem);
   font-weight:600;
@@ -767,14 +767,26 @@ body[data-page="home"] .eyebrow { color:#e5bf82; }
   height:auto;
   filter:drop-shadow(0 12px 12px #080609b3);
 }
+.home-map {
+  padding-block:clamp(2.5rem, 5vw, 4rem);
+  background:radial-gradient(ellipse at top, #29201c, #111113 75%);
+  scroll-margin-top:5.5rem;
+}
+.home-map .map-preview { margin-top:clamp(1.4rem, 3vw, 2.25rem); }
+.home-map .map-preview img { box-shadow:0 12px 32px #0006; }
+.home-map .map-preview:is(:hover, :focus-visible) img {
+  border-color:#edcb89;
+  box-shadow:0 0 24px #d6ad7033;
+}
+.home-map .map-preview > span { padding-inline:clamp(.6rem, 3vw, 1.5rem); }
 .home-lore { background:#131315; }
-.home-lore .eyebrow { justify-content:center; }
-.home-lore h2, body[data-page="home"] .featured-game h2 {
+:is(.home-lore, .home-map) .eyebrow { justify-content:center; }
+:is(.home-lore, .home-map) h2, body[data-page="home"] .featured-game h2 {
   font-size:clamp(1.85rem, 3.45vw, 3rem);
   line-height:1.2;
   text-wrap:balance;
 }
-.home-lore .lead { margin:1.35rem auto 0; max-width:46rem; }
+:is(.home-lore, .home-map) .lead { margin:1.35rem auto 0; max-width:46rem; }
 .lore-index {
   display:grid;
   grid-template-columns:repeat(3, minmax(0, 1fr));
@@ -806,7 +818,7 @@ body[data-page="home"] .newsletter-band::before {
   .home-description { margin:1rem auto 0; line-height:1.6; }
   .home-copy .button-row { margin-top:1.4rem; }
   .home-lore { padding-block:3.25rem 2rem; }
-  .home-lore .lead { font-size:1rem; }
+  :is(.home-lore, .home-map) .lead { font-size:1rem; }
   .lore-index { grid-template-columns:1fr; margin-top:2rem; }
   .lore-index a { padding:1.3rem 0; }
 }
