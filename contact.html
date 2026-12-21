@@ -162,45 +162,26 @@
             </form>			
         </div>
       </section>
-	  <section class="section newsletter-section" id="newsletter">
-    	<div class="container content-panel reveal">
-        	<p class="eyebrow">Join the Adventurer’s List</p>
-        	<h2>Follow the development of Forlazia.</h2>
-        	<p>
-            	Receive new lore, setting reveals, artwork, fiction, worldbuilding notes, and major announcements from Forlazia and Iron Quill Games.
-        	</p>
-        	<div class="mailerlite-form">
-  				<button
-                    type="button"
-                    class="ml-onclick-form btn btn-primary"
-                    onclick="ml('show', 'I26xu5', true)"
-                >
-                    Join the Adventurer’s List
-                </button>
-                <small>
-                    We send the Adventurer’s List through MailerLite. Unsubscribe at any time.
-                    See <a href="/privacy#disclosures">how we handle your information</a>.
-                </small>
-        	</div>
-            <div class="button-row">
-                <a class="btn btn-secondary" href="/world">Explore the World</a>
-                <a class="btn btn-secondary" href="/news">Read the World Journal</a>
-            </div>
-    	</div>
-	</section>
+      <section class="section newsletter-section" id="newsletter" aria-labelledby="newsletter-title">
+        <div class="container content-panel reveal">
+          <p class="eyebrow">The Adventurer’s List</p>
+          <h2 id="newsletter-title">Letters from Forlazia</h2>
+          <p>Get new lore, artwork, fiction and news about <em>Forlazia: Shards of the Veil</em> by email.</p>
+          <div class="mailerlite-form">
+            <a class="btn btn-primary" href="https://preview.mailerlite.io/forms/2277674/185138759985006531/share" data-newsletter>Join the Adventurer’s List</a>
+            <div role="status" data-newsletter-status></div>
+            <small>Sent by Iron Quill Games through MailerLite. Unsubscribe at any time. <a href="/privacy#disclosures">Privacy Policy</a></small>
+          </div>
+          <div class="button-row">
+            <a class="btn btn-secondary" href="/world">Explore the World</a>
+            <a class="btn btn-secondary" href="/news">Read the World Journal</a>
+          </div>
+        </div>
+      </section>
     </main>
   	<div id="footer-placeholder"></div>
 	<script src="js/includes.js"></script>
   	<script src="js/main.js"></script>
-	<script src="js/contact-form.js"></script>  
-  	<!-- MailerLite Universal -->
-	<script>
-	    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
-	    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
-	    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
-	    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
-	    ml('account', '2277674');
-	</script>
-	<!-- End MailerLite Universal -->
+	<script src="js/contact-form.js"></script>
   </body>
 </html>

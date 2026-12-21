@@ -11,6 +11,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://forlazia.com/"
 REDIRECTS = {"gameplay.html": "aether.html", "heroes.html": "peoples.html"}
+NEWSLETTER_URL = "https://preview.mailerlite.io/forms/2277674/185138759985006531/share"
 errors = []
 references = []
 ids = {}
@@ -38,6 +39,7 @@ class Document(HTMLParser):
         self.canonical = []
         self.refresh = []
         self.headings = 0
+        self.signups = []
         self.meta = {}
 
     def handle_starttag(self, tag, attrs):
@@ -48,6 +50,8 @@ class Document(HTMLParser):
                 if key in self.meta:
                     errors.append(f"{self.name}: duplicate {key}")
                 self.meta[key] = data.get("content", "")
+        if tag == "a" and "data-newsletter" in data:
+            self.signups.append(data.get("href"))
         if tag == "h1":
             self.headings += 1
         if tag == "link" and data.get("rel") == "canonical":
@@ -131,6 +135,12 @@ for name in sorted(pages):
         if doc.refresh != [urlsplit(expected).path]:
             errors.append(f"{name}: incorrect legacy redirect")
         continue
+    # Each page has a footer signup. Featured sections also work without JS.
+    featured = name in {"index.html", "news.html", "contact.html"}
+    if doc.signups != [NEWSLETTER_URL] * (2 if featured else 1):
+        errors.append(f"{name}: missing signup or incorrect MailerLite fallback")
+    if featured and "newsletter" not in ids[name]:
+        errors.append(f"{name}: missing newsletter anchor")
     if ["/" + name, urlsplit(expected).path, "301"] not in routes:
         errors.append(f"{name}: missing permanent redirect from .html")
     if doc.headings != 1 or doc.refresh:
