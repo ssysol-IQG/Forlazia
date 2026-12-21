@@ -736,3 +736,88 @@ body[data-page="home"] .newsletter-band::before {
   .home-copy .button-row { gap:.6rem; margin-top:1rem; }
   .home-copy .btn { padding-block:.6rem; }
 }
+
+/* Section navigation for the six lore pages. */
+.lore-contents {
+  text-align:center;
+  padding-block:1.25rem .75rem;
+  background:#141315;
+  border-bottom:1px solid rgba(224,183,116,.28);
+}
+.lore-contents .eyebrow {
+  color:#e5bf82;
+  margin:0;
+}
+.lore-contents ul {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  list-style:none;
+  margin:.35rem 0 0;
+  padding:0;
+}
+.lore-contents li { display:flex; align-items:center; }
+.lore-contents li + li::before {
+  content:"";
+  width:4px;
+  height:4px;
+  background:#d6ad70;
+  transform:rotate(45deg);
+}
+.lore-contents a, .lore-return a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding-inline:clamp(.75rem, 1.3vw, 1.25rem);
+  font-size:.94rem;
+}
+.lore-contents a:hover, .lore-return a:hover {
+  color:#edcb89;
+  text-decoration:underline;
+  text-underline-offset:.3em;
+}
+.lore-contents :focus-visible, .lore-return a:focus-visible {
+  outline:2px solid #edcb89;
+  outline-offset:2px;
+}
+.lore-page { scroll-margin-top:85px; }
+.lore-page > section[tabindex] { padding-bottom:1.5rem; scroll-margin-top:1rem; }
+.lore-page > section[tabindex]:focus-visible {
+  outline:1px solid #e5bf82;
+  outline-offset:-2px;
+}
+.lore-return { margin-top:1.5rem; text-align:right; }
+.lore-return a { color:#edcb89; font-size:.875rem; gap:.6rem; padding-inline:.5rem; }
+.lore-return span { font-size:1.2rem; }
+@media (max-width:980px) {
+  .lore-contents { padding-block:.5rem; }
+  .lore-contents button {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:transparent;
+    border:0;
+    width:100%;
+    min-height:44px;
+    padding:.5rem;
+    font-family:inherit;
+    cursor:pointer;
+  }
+  .lore-contents button::after {
+    content:"";
+    width:.55rem;
+    height:.55rem;
+    border-right:2px solid currentColor;
+    border-bottom:2px solid currentColor;
+    transform:rotate(45deg);
+    margin-right:.3rem;
+  }
+  .lore-contents button[aria-expanded="true"]::after { transform:rotate(225deg); }
+  .lore-contents ul { display:block; }
+  .lore-contents li { border-top:1px solid var(--border); }
+  .lore-contents li + li::before { display:none; }
+  .lore-contents a { justify-content:flex-start; width:100%; padding:.5rem; }
+  .lore-page > section[tabindex] { padding-top:2.75rem; }
+}
+.lore-contents ul[hidden] { display:none; }
